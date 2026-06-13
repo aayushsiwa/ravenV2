@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS "subCategories" (
+    "ID" UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    "categoryID" UUID NOT NULL REFERENCES categories("ID") ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    "feedURL" TEXT NOT NULL UNIQUE,
+    "createdAtUTC" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    "updatedAtUTC" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    UNIQUE("categoryID", name)
+);
